@@ -1,0 +1,53 @@
+<!-- <h1>Hello</h1> -->
+
+<div class="calculator-container">
+    <h2>Monthly Premium Calculator</h2>
+  
+  
+      <div>
+        <label for="name">Name:</label>
+        <input id="name" type="text" formControlName="name">
+      </div>
+  
+      <div>
+        <label for="ageNextBirthday">Age Next Birthday:</label>
+        <input id="ageNextBirthday" type="number" formControlName="ageNextBirthday" min="1">
+      </div>
+  
+      <div>
+        <label for="dateOfBirth">Date of Birth (mm/YYYY):</label>
+        <input id="dateOfBirth" type="text" formControlName="dateOfBirth" placeholder="MM/YYYY">
+      </div>
+  
+      <div>
+        <label for="usualOccupation">Usual Occupation:</label>
+        <select id="usualOccupation" formControlName="usualOccupation">
+          <option value="" disabled>-- Select Occupation --</option>
+          <option *ngFor="let occ of occupations" [value]="occ">{{ occ }}</option>
+        </select>
+      </div>
+  
+      <div>
+        <label for="deathSumInsured">Death Sum Insured:</label>
+        <input id="deathSumInsured" type="number" formControlName="deathSumInsured" min="100">
+      </div>
+  
+   
+  
+    <hr>
+  
+    <div class="result-display">
+      <div *ngIf="premiumForm.valid">
+        <h3>Calculated Monthly Premium:</h3>
+        <p class="premium-amount" *ngIf="monthlyPremium !== null">
+          <!-- $ {{ monthlyPremium | number:'1.2-2' }} -->
+        </p>
+        <p *ngIf="monthlyPremium === null">
+          Calculating...
+        </p>
+      </div>
+      <div *ngIf="premiumForm.invalid">
+        <p class="warning">Please fill in all mandatory fields to calculate the premium.</p>
+      </div>
+    </div>
+  </div>
